@@ -247,45 +247,47 @@ describe('RepositoryViewWebPart', () => {
   test('import failure is logged with CR and LF escaped', async () => {
     // Arrange
     const forgedMessage = 'Access denied\r\nINFO Forged log entry';
-    const consoleErrorSpy = jest
-      .spyOn(console, 'error')
-      .mockImplementation(() => {});
     const props = {
       parentItem: {
         entryType: EntryType.Folder,
       } as LfRepoTreeNode,
       repoClient: {
-        getCurrentRepoId: jest
-          .fn()
-          .mockRejectedValue(new Error(forgedMessage)),
+        getCurrentRepoId: jest.fn().mockRejectedValue(new Error(forgedMessage)),
       } as unknown as IRepositoryApiClientExInternal,
       webClientUrl: '',
       selectedItem: {} as LfRepoTreeNode,
       loggedIn: false,
       refreshFolderBrowserAsync: async () => {},
     };
-    render(<RepositoryBrowserToolbar {...props} />);
+    const consoleErrorSpy = jest
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
 
-    // Act
-    fireEvent.click(screen.getByTitle(UPLOAD_FILE_TO_LASERFICHE));
-    fireEvent.click(screen.getByText(OK));
+    try {
+      render(<RepositoryBrowserToolbar {...props} />);
 
-    // Assert
-    await waitFor(() => {
-      expect(consoleErrorSpy).toHaveBeenCalledWith(
-        JSON.stringify(forgedMessage)
+      // Act
+      fireEvent.click(screen.getByTitle(UPLOAD_FILE_TO_LASERFICHE));
+      fireEvent.click(screen.getByText(OK));
+
+      // Assert
+      await waitFor(() => {
+        expect(consoleErrorSpy).toHaveBeenCalledWith(
+          JSON.stringify(forgedMessage)
+        );
+      });
+      const loggedArgs: string[] = [];
+      consoleErrorSpy.mock.calls.forEach((call: unknown[]) =>
+        call.forEach((arg: unknown) =>
+          loggedArgs.push(arg instanceof Error ? arg.message : String(arg))
+        )
       );
-    });
-    const loggedArgs: string[] = consoleErrorSpy.mock.calls.map(
-      (call: unknown[]) => {
-        const arg = call[0];
-        return arg instanceof Error ? arg.message : String(arg);
-      }
-    );
-    expect(
-      loggedArgs.some((arg: string) => arg.includes(forgedMessage))
-    ).toBe(false);
-    consoleErrorSpy.mockRestore();
+      expect(
+        loggedArgs.some((arg: string) => arg.includes(forgedMessage))
+      ).toBe(false);
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
   });
 });
 
