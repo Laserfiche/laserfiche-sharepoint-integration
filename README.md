@@ -72,7 +72,7 @@ For official releases, do **not** build the `.sppkg` locally. Use the [SPFx CI/C
 4. For sideload distribution: copy that file into `jekyll_files/docs/assets/` (keep historical versions for rollback), update the download link in `jekyll_files/docs/admin-documentation/adding-app-organization.md` to point at the new version, then run the [Deploy SharePoint Integration Documentation](https://github.com/Laserfiche/laserfiche-sharepoint-integration/actions/workflows/jekyll_gh_pages.yml) action.
 5. Verify the new package is reachable from the [download link](https://laserfiche.github.io/laserfiche-sharepoint-integration/docs/admin-documentation/adding-app-organization.html).
 
-See the [Integrations wiki release runbook](https://v-dev-tfs.laserfiche.com/DefaultCollection/Integrations/_wiki/wikis/Integrations.wiki/134901/Laserfiche-SharePoint-Online-Integration) for the full release procedure (including Microsoft Marketplace publish).
+See the [Cloud wiki release runbook](https://v-dev-tfs.laserfiche.com/DefaultCollection/Cloud/_wiki/wikis/Cloud.wiki/371831/-Cloud-Integration-SharePoint-Online-Integration) for the full release procedure (including Microsoft Marketplace publish).
 
 ## To build documentation locally
 
