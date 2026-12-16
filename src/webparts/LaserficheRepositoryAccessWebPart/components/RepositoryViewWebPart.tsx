@@ -541,7 +541,7 @@ function ImportFileModal(props: {
     } catch (err: any) {
       setFileUploadPercentage(0);
       setError(err.message);
-      console.error(error);
+      console.error(JSON.stringify(err?.message ?? String(err)));
     }
   };
 
