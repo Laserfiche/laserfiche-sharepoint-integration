@@ -28,7 +28,7 @@ Documentation site (Jekyll) lives under `jekyll_files/` and is published to GitH
 - `2.x` would be the next major (does not exist as of writing).
 - `jonathan/...`, `dependabot/...` — topic branches.
 
-**Branch off `1.x`. Open PRs targeting `1.x`.** The Integrations wiki release runbook is built around this convention.
+**Branch off `1.x`. Open PRs targeting `1.x`.** The Cloud wiki release runbook is built around this convention.
 
 ---
 
@@ -137,14 +137,14 @@ Builds the Jekyll site from `jekyll_files/` and deploys to GitHub Pages. Require
 
 ### Release process
 
-See the [Integrations wiki](https://v-dev-tfs.laserfiche.com/DefaultCollection/Integrations/_wiki/wikis/Integrations.wiki/134901/Laserfiche-SharePoint-Online-Integration) for the full runbook. Short version:
+See the [Cloud wiki](https://v-dev-tfs.laserfiche.com/DefaultCollection/Cloud/_wiki/wikis/Cloud.wiki/371831/-Cloud-Integration-SharePoint-Online-Integration) for the full runbook. Short version:
 
 1. Merge to `1.x` → CI builds & tags `1.0.0.NNN`
 2. Download workflow artifact → grab `solution/LaserficheSharePointOnlineIntegration.1.0.0.NNN.sppkg`
 3. Smoke test in a SharePoint test tenant (upload to App Catalog, add web parts)
 4. Copy the `.sppkg` into `jekyll_files/docs/assets/` (keep prior versions for rollback) and update the download link in `jekyll_files/docs/admin-documentation/adding-app-organization.md`
 5. Open a sideload PR → on merge, run the Jekyll deploy workflow
-6. **Microsoft Marketplace publish** — see [Cloud wiki #342030](https://tfs/DefaultCollection/Cloud/_wiki/wikis/Cloud.wiki/342030/Managing-Laserfiche-Apps-the-Microsoft-Marketplace)
+6. **Microsoft Marketplace publish** — see [Cloud wiki #371807](https://v-dev-tfs.laserfiche.com/DefaultCollection/Cloud/_wiki/wikis/Cloud.wiki/371807/Managing-Laserfiche-Apps-the-Microsoft-Marketplace)
 
 ---
 
@@ -258,7 +258,7 @@ This was fixed in PR #116 (tag `1.0.0.528`) by **vendoring** `lf-ui-components`,
 - [Repo on GitHub](https://github.com/Laserfiche/laserfiche-sharepoint-integration)
 - [Admin documentation (GitHub Pages)](https://laserfiche.github.io/laserfiche-sharepoint-integration/docs/admin-documentation)
 - [SPFx CI/CD workflow](https://github.com/Laserfiche/laserfiche-sharepoint-integration/actions/workflows/main.yml)
-- [Integrations release runbook](https://v-dev-tfs.laserfiche.com/DefaultCollection/Integrations/_wiki/wikis/Integrations.wiki/134901/Laserfiche-SharePoint-Online-Integration)
-- [Microsoft Marketplace publish runbook](https://tfs/DefaultCollection/Cloud/_wiki/wikis/Cloud.wiki/342030/Managing-Laserfiche-Apps-the-Microsoft-Marketplace)
+- [Cloud wiki release runbook](https://v-dev-tfs.laserfiche.com/DefaultCollection/Cloud/_wiki/wikis/Cloud.wiki/371831/-Cloud-Integration-SharePoint-Online-Integration)
+- [Microsoft Marketplace publish runbook](https://v-dev-tfs.laserfiche.com/DefaultCollection/Cloud/_wiki/wikis/Cloud.wiki/371807/Managing-Laserfiche-Apps-the-Microsoft-Marketplace)
 - [Microsoft SP CSP enforcement guidance](https://techcommunity.microsoft.com/blog/spblog/sharepoint-online-content-security-policy-csp-enforcement-dates-and-guidance/4472662)
 - [SPFx documentation](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/sharepoint-framework-overview)
